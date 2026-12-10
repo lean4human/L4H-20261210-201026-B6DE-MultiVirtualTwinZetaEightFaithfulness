@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The group $M_kVT_n$ has generators $s_i$ and $\\rho_i^\\alpha$ for $1\\le i\\le n-1$ and $0\\le\\alpha\\le k-1$. Its defining relations are the nine families (11)–(19) from Section 3, displayed below. All strand and color indices range over the generator indices, with $1\\le i\\le n-2$ in the four families containing $i+1$.",
+      "id": "group-and-indices",
+      "lean_fragment": "noncomputable def zetaEightEquations (k n : ℕ) :\n    Set (FreeGroup (Fin (n - 1) ⊕ (Fin (n - 1) × Fin k)) × FreeGroup (Fin (n - 1) ⊕ (Fin (n - 1) × Fin k))) :=\n  { p |\n    (∃ i : Fin (n - 1), p = (FreeGroup.of (Sum.inl i) ^ 2, 1)) ∨\n    (∃ i j : Fin (n - 1), (i.val + 2 ≤ j.val ∨ j.val + 2 ≤ i.val) ∧ p = (FreeGroup.of (Sum.inl i) * FreeGroup.of (Sum.inl j), FreeGroup.of (Sum.inl j) * FreeGroup.of (Sum.inl i))) ∨\n    (∃ (i : Fin (n - 1)) (alpha : Fin k), p = (FreeGroup.of (Sum.inr (i, alpha)) ^ 2, 1)) ∨\n    (∃ (i j : Fin (n - 1)) (alpha beta : Fin k), (i.val + 2 ≤ j.val ∨ j.val + 2 ≤ i.val) ∧\n      p = (FreeGroup.of (Sum.inr (i, alpha)) * FreeGroup.of (Sum.inr (j, beta)), FreeGroup.of (Sum.inr (j, beta)) * FreeGroup.of (Sum.inr (i, alpha)))) ∨\n    (∃ (i j : Fin (n - 1)) (alpha : Fin k), (i.val + 2 ≤ j.val ∨ j.val + 2 ≤ i.val) ∧\n      p = (FreeGroup.of (Sum.inr (i, alpha)) * FreeGroup.of (Sum.inl j), FreeGroup.of (Sum.inl j) * FreeGroup.of (Sum.inr (i, alpha)))) ∨\n    (∃ (i j : Fin (n - 1)) (alpha : Fin k), i.val + 1 = j.val ∧\n      p = (FreeGroup.of (Sum.inr (i, alpha)) * FreeGroup.of (Sum.inr (j, alpha)) * FreeGroup.of (Sum.inr (i, alpha)),\n        FreeGroup.of (Sum.inr (j, alpha)) * FreeGroup.of (Sum.inr (i, alpha)) * FreeGroup.of (Sum.inr (j, alpha)))) ∨\n    (∃ (i j : Fin (n - 1)) (alpha beta : Fin k),\n      i.val + 1 = j.val ∧ alpha.val < beta.val ∧\n      p = (FreeGroup.of (Sum.inr (i, alpha)) * FreeGroup.of (Sum.inr (j, beta)) * FreeGroup.of (Sum.inr (i, beta)),\n        FreeGroup.of (Sum.inr (j, beta)) * FreeGroup.of (Sum.inr (i, beta)) * FreeGroup.of (Sum.inr (j, alpha)))) ∨\n    (∃ (i j : Fin (n - 1)) (alpha beta : Fin k),\n      i.val + 1 = j.val ∧ alpha.val < beta.val ∧\n      p = (FreeGroup.of (Sum.inr (i, alpha)) * FreeGroup.of (Sum.inr (j, alpha)) * FreeGroup.of (Sum.inr (i, beta)),\n        FreeGroup.of (Sum.inr (j, beta)) * FreeGroup.of (Sum.inr (i, alpha)) * FreeGroup.of (Sum.inr (j, alpha)))) ∨\n    (∃ (i j : Fin (n - 1)) (alpha : Fin k), i.val + 1 = j.val ∧\n      p = (FreeGroup.of (Sum.inr (i, alpha)) * FreeGroup.of (Sum.inr (j, alpha)) * FreeGroup.of (Sum.inl i),\n        FreeGroup.of (Sum.inl j) * FreeGroup.of (Sum.inr (i, alpha)) * FreeGroup.of (Sum.inr (j, alpha)))) }\n\n/-- Each equation L=R contributes the group relator L*R^{-1}. -/\nnoncomputable def zetaEightRelators (k n : ℕ) : Set (FreeGroup (Fin (n - 1) ⊕ (Fin (n - 1) × Fin k))) :=\n  { w | ∃ p ∈ zetaEightEquations k n, w = p.1 * p.2⁻¹ }\n\n/-- The source group M_kVT_n as a quotient by precisely (11)-(19). -/\nabbrev ZetaEightMultiVirtualTwin (k n : ℕ) := PresentedGroup (zetaEightRelators k n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "s_i^2&=1,\\\\\ns_i s_j&=s_j s_i,\\qquad (|i-j|\\ge 2),\\\\\n(\\rho_i^\\alpha)^2&=1,\\\\\n\\rho_i^\\alpha\\rho_j^\\beta&=\\rho_j^\\beta\\rho_i^\\alpha,\\qquad (|i-j|\\ge 2),\\\\\n\\rho_i^\\alpha s_j&=s_j\\rho_i^\\alpha,\\qquad (|i-j|\\ge 2),\\\\",
+      "id": "involutions-and-distant-relations",
+      "lean_fragment": "    (∃ i : Fin (n - 1), p = (FreeGroup.of (Sum.inl i) ^ 2, 1)) ∨\n    (∃ i j : Fin (n - 1), (i.val + 2 ≤ j.val ∨ j.val + 2 ≤ i.val) ∧ p = (FreeGroup.of (Sum.inl i) * FreeGroup.of (Sum.inl j), FreeGroup.of (Sum.inl j) * FreeGroup.of (Sum.inl i))) ∨\n    (∃ (i : Fin (n - 1)) (alpha : Fin k), p = (FreeGroup.of (Sum.inr (i, alpha)) ^ 2, 1)) ∨\n    (∃ (i j : Fin (n - 1)) (alpha beta : Fin k), (i.val + 2 ≤ j.val ∨ j.val + 2 ≤ i.val) ∧\n      p = (FreeGroup.of (Sum.inr (i, alpha)) * FreeGroup.of (Sum.inr (j, beta)), FreeGroup.of (Sum.inr (j, beta)) * FreeGroup.of (Sum.inr (i, alpha)))) ∨\n    (∃ (i j : Fin (n - 1)) (alpha : Fin k), (i.val + 2 ≤ j.val ∨ j.val + 2 ≤ i.val) ∧\n      p = (FreeGroup.of (Sum.inr (i, alpha)) * FreeGroup.of (Sum.inl j), FreeGroup.of (Sum.inl j) * FreeGroup.of (Sum.inr (i, alpha)))) ∨",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\rho_i^\\alpha\\rho_{i+1}^\\alpha\\rho_i^\\alpha\n &=\\rho_{i+1}^\\alpha\\rho_i^\\alpha\\rho_{i+1}^\\alpha,\\\\\n\\rho_i^\\alpha\\rho_{i+1}^\\beta\\rho_i^\\beta\n &=\\rho_{i+1}^\\beta\\rho_i^\\beta\\rho_{i+1}^\\alpha,\\qquad (\\alpha<\\beta),\\\\\n\\rho_i^\\alpha\\rho_{i+1}^\\alpha\\rho_i^\\beta\n &=\\rho_{i+1}^\\beta\\rho_i^\\alpha\\rho_{i+1}^\\alpha,\\qquad (\\alpha<\\beta),\\\\\n\\rho_i^\\alpha\\rho_{i+1}^\\alpha s_i\n &=s_{i+1}\\rho_i^\\alpha\\rho_{i+1}^\\alpha .",
+      "id": "adjacent-relations",
+      "lean_fragment": "    (∃ (i j : Fin (n - 1)) (alpha : Fin k), i.val + 1 = j.val ∧\n      p = (FreeGroup.of (Sum.inr (i, alpha)) * FreeGroup.of (Sum.inr (j, alpha)) * FreeGroup.of (Sum.inr (i, alpha)),\n        FreeGroup.of (Sum.inr (j, alpha)) * FreeGroup.of (Sum.inr (i, alpha)) * FreeGroup.of (Sum.inr (j, alpha)))) ∨\n    (∃ (i j : Fin (n - 1)) (alpha beta : Fin k),\n      i.val + 1 = j.val ∧ alpha.val < beta.val ∧\n      p = (FreeGroup.of (Sum.inr (i, alpha)) * FreeGroup.of (Sum.inr (j, beta)) * FreeGroup.of (Sum.inr (i, beta)),\n        FreeGroup.of (Sum.inr (j, beta)) * FreeGroup.of (Sum.inr (i, beta)) * FreeGroup.of (Sum.inr (j, alpha)))) ∨\n    (∃ (i j : Fin (n - 1)) (alpha beta : Fin k),\n      i.val + 1 = j.val ∧ alpha.val < beta.val ∧\n      p = (FreeGroup.of (Sum.inr (i, alpha)) * FreeGroup.of (Sum.inr (j, alpha)) * FreeGroup.of (Sum.inr (i, beta)),\n        FreeGroup.of (Sum.inr (j, beta)) * FreeGroup.of (Sum.inr (i, alpha)) * FreeGroup.of (Sum.inr (j, alpha)))) ∨\n    (∃ (i j : Fin (n - 1)) (alpha : Fin k), i.val + 1 = j.val ∧\n      p = (FreeGroup.of (Sum.inr (i, alpha)) * FreeGroup.of (Sum.inr (j, alpha)) * FreeGroup.of (Sum.inl i),\n        FreeGroup.of (Sum.inl j) * FreeGroup.of (Sum.inr (i, alpha)) * FreeGroup.of (Sum.inr (j, alpha)))) }",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Theorem 4.1(8) prescribes the generator images using the following blocks on coordinates $i,i+1$. Here $I_m$ is the $m\\times m$ identity, with the block omitted when $m=0$.\n\n$$\nS(a,b)=\\begin{pmatrix}-a&-(a^2-1)/b\\\\ b&a\\end{pmatrix},\n\\qquad R(y_\\alpha)=\\begin{pmatrix}0&1/y_\\alpha\\\\ y_\\alpha&0\\end{pmatrix}.\n$$\n\n$$\n\\begin{aligned}\n\\zeta_8(s_i)&=\\operatorname{diag}(I_{i-1},S(a,b),I_{n-i-1}),\\\\\n\\zeta_8(\\rho_i^\\alpha)&=\\operatorname{diag}(I_{i-1},R(y_\\alpha),I_{n-i-1}).\n\\end{aligned}\n$$",
+      "id": "generator-matrices",
+      "lean_fragment": "/-- The zeta_8 block on s_i, from Theorem 4.1(8). -/\nnoncomputable def zetaEightRealBlock (a b : ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=\n  !![-a, -(a ^ 2 - 1) / b; b, a]\n\n/-- The zeta_8 block on rho_i^alpha, from Theorem 4.1(8). -/\nnoncomputable def zetaEightVirtualBlock (y : ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=\n  !![0, 1 / y; y, 0]\n\n/-- I_i, the given 2 by 2 block, and I_(n-i-2), using zero-based i. -/\nnoncomputable def zetaEightLocalBlock {n : ℕ} (i : Fin (n - 1)) (B : Matrix (Fin 2) (Fin 2) ℂ) :\n    Matrix (Fin n) (Fin n) ℂ :=\n  fun row col =>\n    if row.val = i.val ∧ col.val = i.val then B 0 0\n    else if row.val = i.val ∧ col.val = i.val + 1 then B 0 1\n    else if row.val = i.val + 1 ∧ col.val = i.val then B 1 0\n    else if row.val = i.val + 1 ∧ col.val = i.val + 1 then B 1 1\n    else if row = col then 1 else 0\n\n/-- Literal generator matrices, including the identity outside the local block. -/\nnoncomputable def zetaEightGeneratorMatrix {k n : ℕ} (a b : ℂ) (y : Fin k → ℂ) :\n    (Fin (n - 1) ⊕ (Fin (n - 1) × Fin k)) → Matrix (Fin n) (Fin n) ℂ\n  | Sum.inl i => zetaEightLocalBlock i (zetaEightRealBlock a b)\n  | Sum.inr (i, alpha) => zetaEightLocalBlock i (zetaEightVirtualBlock (y alpha))\n\n/-- A representation is zeta_8 exactly when it has the prescribed generator images. -/\ndef IsZetaEightRepresentation {k n : ℕ} (a b : ℂ) (y : Fin k → ℂ)\n    (f : ZetaEightMultiVirtualTwin k n →* Matrix.GeneralLinearGroup (Fin n) ℂ) : Prop :=\n  ∀ g : Fin (n - 1) ⊕ (Fin (n - 1) × Fin k),\n    (f (PresentedGroup.of g) : Matrix (Fin n) (Fin n) ℂ) = zetaEightGeneratorMatrix a b y g",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every pair of integers $k\\ge 1$ and $n\\ge 3$, take $a\\in\\mathbb C\\setminus\\{0,1,-1\\}$ and $b,y_0,\\ldots,y_{k-1}\\in\\mathbb C^\\times$.",
+      "id": "parameter-domain",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (k n : ℕ), 1 ≤ k → 3 ≤ n →\n    ∀ (a b : ℂ) (y : Fin k → ℂ),\n      a ≠ 0 → a ≠ 1 → a ≠ -1 → b ≠ 0 → (∀ alpha : Fin k, y alpha ≠ 0) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The affirmative proposition says that for every allowed tuple the prescribed generator images extend to a group homomorphism and every homomorphism with these images is injective.",
+      "id": "existence-and-faithfulness",
+      "lean_fragment": "/-- A representation is zeta_8 exactly when it has the prescribed generator images. -/\ndef IsZetaEightRepresentation {k n : ℕ} (a b : ℂ) (y : Fin k → ℂ)\n    (f : ZetaEightMultiVirtualTwin k n →* Matrix.GeneralLinearGroup (Fin n) ℂ) : Prop :=\n  ∀ g : Fin (n - 1) ⊕ (Fin (n - 1) × Fin k),\n    (f (PresentedGroup.of g) : Matrix (Fin n) (Fin n) ℂ) = zetaEightGeneratorMatrix a b y g\n\n/-- Question 4.3, affirmative universal reading. Existence prevents a vacuous\nfaithfulness assertion about the representation prescribed by the source. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (k n : ℕ), 1 ≤ k → 3 ≤ n →\n    ∀ (a b : ℂ) (y : Fin k → ℂ),\n      a ≠ 0 → a ≠ 1 → a ≠ -1 → b ≠ 0 → (∀ alpha : Fin k, y alpha ≠ 0) →\n        (∃ f : ZetaEightMultiVirtualTwin k n →* Matrix.GeneralLinearGroup (Fin n) ℂ,\n          IsZetaEightRepresentation a b y f) ∧\n        ∀ f : ZetaEightMultiVirtualTwin k n →* Matrix.GeneralLinearGroup (Fin n) ℂ,\n          IsZetaEightRepresentation a b y f → Function.Injective f",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-73df1c706bb57ce33ed178f89d7e580bd105cf21",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the universal affirmative answer to Question 4.3 by fixing the presented group, the literal generator matrices, and the existence and injectivity of the prescribed homomorphism.",
+      "credit": "Vaibhav Keshari, Taher I. Mayassi, Madeti Prabhakar, and Mohamad N. Nasser posed Question 4.3 in arXiv:2605.13090v1, page 17. The fixed Trureturing declaration result supplies the subsequent Lean refutation.",
+      "motivation": "Theorem 4.2(b) establishes nonfaithfulness at a equal to minus one, zero, or one. Question 4.3 asks whether faithfulness holds uniformly for the remaining parameters of the eighth family.",
+      "statement": "For every pair of integers $k\\ge 1$ and $n\\ge 3$, take $a\\in\\mathbb C\\setminus\\{0,1,-1\\}$ and $b,y_0,\\ldots,y_{k-1}\\in\\mathbb C^\\times$. Is the eighth complex homogeneous $2$-local representation $\\zeta_8\\colon M_kVT_n\\to\\mathrm{GL}_n(\\mathbb C)$ faithful for every such choice? The affirmative proposition says that for every allowed tuple the prescribed generator images extend to a group homomorphism and every homomorphism with these images is injective.",
+      "title": "Universal faithfulness of the eighth multi-virtual twin group representation"
+    },
+    "zh": {
+      "contribution": "冻结目标依原文给出群呈示和生成元的复矩阵，并把全称肯定答案写成指定同态的存在性与所有指定同态的单射性。",
+      "credit": "问题 4.3 由 Vaibhav Keshari、Taher I. Mayassi、Madeti Prabhakar 和 Mohamad N. Nasser 在 arXiv:2605.13090v1 第 17 页提出。固定的 Trureturing 声明 result 给出后续 Lean 否证。",
+      "motivation": "原论文定理 4.2(b) 已证明第八类表示在 a 取负一、零和一时不忠实。第 17 页的问题 4.3 询问其余允许参数是否总给出忠实表示。",
+      "statement": "对任意整数 $k\\ge 1$ 和 $n\\ge 3$，取 $a\\in\\mathbb C\\setminus\\{0,1,-1\\}$ 和 $b,y_0,\\ldots,y_{k-1}\\in\\mathbb C^\\times$。对每组这样的参数，多重虚拟孪生群的第八类复齐次 $2$-局部表示 $\\zeta_8\\colon M_kVT_n\\to\\mathrm{GL}_n(\\mathbb C)$ 是否都忠实？肯定命题断言，对每组允许的参数，指定的生成元像可延拓为群同态，且具有这些生成元像的每个群同态均为单射。",
+      "title": "多重虚拟孪生群第八类表示的普遍忠实性"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-201026-B6DE-MultiVirtualTwinZetaEightFaithfulness",
+  "review_scope": {
+    "boundary_cases": "一色时严格颜色次序的两族关系没有实例。三股时三个远距关系族没有实例。首末位置的单位块可为空，a 的三个特殊取值按原题排除。",
+    "correspondence": {
+      "conclusion": "每组允许参数均须有满足生成元像的群同态，且每个满足指定生成元像的群同态均须在整个源群上单射。",
+      "correspondence": "论文从一开始编号的位置对应 Lean 中从零开始的有限类型，颜色从零开始。自由群中以左项乘右项逆元表述等式，矩阵在项级保留原文条目。",
+      "definitions": "第 6 页的九族关系给出呈示群，第 15 页的两个二阶块和块对角嵌入给出指定表示的全部生成元像。",
+      "hypotheses": "量化覆盖颜色数至少一、股数至少三、排除三个复数的 a、非零的 b 和每个颜色的非零复数参数。",
+      "reviewer": "site-review-lOb9W235pC0JQ8ih9CA19rb9m_JUFHECCKCL9h32iJk",
+      "scope": "冻结命题是问题 4.3 的普遍肯定回答。原论文给出所问表示的存在，固定上游声明用三色三股反例否证该回答。",
+      "source_statement": "问题 4.3 在第 17 页询问排除 a 等于零或正负一后第八类表示的忠实性，其参数域和生成元像承接定理 4.1。"
+    },
+    "dependencies": "目标以 Mathlib 的自由群、呈示群、复数和一般线性群承载原文定义。后续否证单独引用固定的 Trureturing 声明。",
+    "domains": "源群由指定的有限生成元集合及关系呈示。值域使用复数上的 n 阶一般线性群，颜色参数为从有限颜色类型到复数的函数。",
+    "nonvacuity": "定理 4.1(8) 给出每组允许参数的表示。目标显式要求同态存在，且三色三股时 a 取二、b 取一、各颜色参数取一满足全部参数假设。",
+    "preparer": "site-publication-73df1c706bb57ce33ed178f89d7e580bd105cf21",
+    "reviewer": "site-review-lOb9W235pC0JQ8ih9CA19rb9m_JUFHECCKCL9h32iJk",
+    "source_sha256": "9efab8e468023f61d8bb902f0618c80174bff1504d458ff87fee34778744b3b1",
+    "target_digest": "00fa0ee7bed61b759c5b663be2cf33cc9cc441d6e732592490b7efd9ac8ac361"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Vaibhav Keshari",
+      "Taher I. Mayassi",
+      "Madeti Prabhakar",
+      "Mohamad N. Nasser"
+    ],
+    "locator": "§4, Question 4.3 (printed and PDF p. 17). “A natural question arises regarding the faithfulness of $\\zeta_8$: for $a\\ne 0,\\pm1$, is the representation $\\zeta_8$ faithful?”",
+    "path": "README.md",
+    "prior_credit": "Keshari, Mayassi, Prabhakar and Nasser posed Question 4.3 and established nonfaithfulness for $a\\in\\{-1,0,1\\}$ in Theorem 4.2(b). Trureturing gives a complete negative answer to the universal question by the three-color, three-strand counterexample at $a=2$, $b=1$ and $y_\\alpha=1$ for every color.",
+    "revision": "73df1c706bb57ce33ed178f89d7e580bd105cf21",
+    "sha256": "9efab8e468023f61d8bb902f0618c80174bff1504d458ff87fee34778744b3b1"
+  },
+  "source_digest": "9efab8e468023f61d8bb902f0618c80174bff1504d458ff87fee34778744b3b1",
+  "sources": {
+    "README.md": {
+      "sha256": "9efab8e468023f61d8bb902f0618c80174bff1504d458ff87fee34778744b3b1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nnoncomputable def zetaEightEquations (k n : ℕ) :\n    Set (FreeGroup (Fin (n - 1) ⊕ (Fin (n - 1) × Fin k)) × FreeGroup (Fin (n - 1) ⊕ (Fin (n - 1) × Fin k))) :=\n  { p |\n    (∃ i : Fin (n - 1), p = (FreeGroup.of (Sum.inl i) ^ 2, 1)) ∨\n    (∃ i j : Fin (n - 1), (i.val + 2 ≤ j.val ∨ j.val + 2 ≤ i.val) ∧ p = (FreeGroup.of (Sum.inl i) * FreeGroup.of (Sum.inl j), FreeGroup.of (Sum.inl j) * FreeGroup.of (Sum.inl i))) ∨\n    (∃ (i : Fin (n - 1)) (alpha : Fin k), p = (FreeGroup.of (Sum.inr (i, alpha)) ^ 2, 1)) ∨\n    (∃ (i j : Fin (n - 1)) (alpha beta : Fin k), (i.val + 2 ≤ j.val ∨ j.val + 2 ≤ i.val) ∧\n      p = (FreeGroup.of (Sum.inr (i, alpha)) * FreeGroup.of (Sum.inr (j, beta)), FreeGroup.of (Sum.inr (j, beta)) * FreeGroup.of (Sum.inr (i, alpha)))) ∨\n    (∃ (i j : Fin (n - 1)) (alpha : Fin k), (i.val + 2 ≤ j.val ∨ j.val + 2 ≤ i.val) ∧\n      p = (FreeGroup.of (Sum.inr (i, alpha)) * FreeGroup.of (Sum.inl j), FreeGroup.of (Sum.inl j) * FreeGroup.of (Sum.inr (i, alpha)))) ∨\n    (∃ (i j : Fin (n - 1)) (alpha : Fin k), i.val + 1 = j.val ∧\n      p = (FreeGroup.of (Sum.inr (i, alpha)) * FreeGroup.of (Sum.inr (j, alpha)) * FreeGroup.of (Sum.inr (i, alpha)),\n        FreeGroup.of (Sum.inr (j, alpha)) * FreeGroup.of (Sum.inr (i, alpha)) * FreeGroup.of (Sum.inr (j, alpha)))) ∨\n    (∃ (i j : Fin (n - 1)) (alpha beta : Fin k),\n      i.val + 1 = j.val ∧ alpha.val < beta.val ∧\n      p = (FreeGroup.of (Sum.inr (i, alpha)) * FreeGroup.of (Sum.inr (j, beta)) * FreeGroup.of (Sum.inr (i, beta)),\n        FreeGroup.of (Sum.inr (j, beta)) * FreeGroup.of (Sum.inr (i, beta)) * FreeGroup.of (Sum.inr (j, alpha)))) ∨\n    (∃ (i j : Fin (n - 1)) (alpha beta : Fin k),\n      i.val + 1 = j.val ∧ alpha.val < beta.val ∧\n      p = (FreeGroup.of (Sum.inr (i, alpha)) * FreeGroup.of (Sum.inr (j, alpha)) * FreeGroup.of (Sum.inr (i, beta)),\n        FreeGroup.of (Sum.inr (j, beta)) * FreeGroup.of (Sum.inr (i, alpha)) * FreeGroup.of (Sum.inr (j, alpha)))) ∨\n    (∃ (i j : Fin (n - 1)) (alpha : Fin k), i.val + 1 = j.val ∧\n      p = (FreeGroup.of (Sum.inr (i, alpha)) * FreeGroup.of (Sum.inr (j, alpha)) * FreeGroup.of (Sum.inl i),\n        FreeGroup.of (Sum.inl j) * FreeGroup.of (Sum.inr (i, alpha)) * FreeGroup.of (Sum.inr (j, alpha)))) }\n\n/-- Each equation L=R contributes the group relator L*R^{-1}. -/\nnoncomputable def zetaEightRelators (k n : ℕ) : Set (FreeGroup (Fin (n - 1) ⊕ (Fin (n - 1) × Fin k))) :=\n  { w | ∃ p ∈ zetaEightEquations k n, w = p.1 * p.2⁻¹ }\n\n/-- The source group M_kVT_n as a quotient by precisely (11)-(19). -/\nabbrev ZetaEightMultiVirtualTwin (k n : ℕ) := PresentedGroup (zetaEightRelators k n)\n\n/-- The zeta_8 block on s_i, from Theorem 4.1(8). -/\nnoncomputable def zetaEightRealBlock (a b : ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=\n  !![-a, -(a ^ 2 - 1) / b; b, a]\n\n/-- The zeta_8 block on rho_i^alpha, from Theorem 4.1(8). -/\nnoncomputable def zetaEightVirtualBlock (y : ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=\n  !![0, 1 / y; y, 0]\n\n/-- I_i, the given 2 by 2 block, and I_(n-i-2), using zero-based i. -/\nnoncomputable def zetaEightLocalBlock {n : ℕ} (i : Fin (n - 1)) (B : Matrix (Fin 2) (Fin 2) ℂ) :\n    Matrix (Fin n) (Fin n) ℂ :=\n  fun row col =>\n    if row.val = i.val ∧ col.val = i.val then B 0 0\n    else if row.val = i.val ∧ col.val = i.val + 1 then B 0 1\n    else if row.val = i.val + 1 ∧ col.val = i.val then B 1 0\n    else if row.val = i.val + 1 ∧ col.val = i.val + 1 then B 1 1\n    else if row = col then 1 else 0\n\n/-- Literal generator matrices, including the identity outside the local block. -/\nnoncomputable def zetaEightGeneratorMatrix {k n : ℕ} (a b : ℂ) (y : Fin k → ℂ) :\n    (Fin (n - 1) ⊕ (Fin (n - 1) × Fin k)) → Matrix (Fin n) (Fin n) ℂ\n  | Sum.inl i => zetaEightLocalBlock i (zetaEightRealBlock a b)\n  | Sum.inr (i, alpha) => zetaEightLocalBlock i (zetaEightVirtualBlock (y alpha))\n\n/-- A representation is zeta_8 exactly when it has the prescribed generator images. -/\ndef IsZetaEightRepresentation {k n : ℕ} (a b : ℂ) (y : Fin k → ℂ)\n    (f : ZetaEightMultiVirtualTwin k n →* Matrix.GeneralLinearGroup (Fin n) ℂ) : Prop :=\n  ∀ g : Fin (n - 1) ⊕ (Fin (n - 1) × Fin k),\n    (f (PresentedGroup.of g) : Matrix (Fin n) (Fin n) ℂ) = zetaEightGeneratorMatrix a b y g\n\n/-- Question 4.3, affirmative universal reading. Existence prevents a vacuous\nfaithfulness assertion about the representation prescribed by the source. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (k n : ℕ), 1 ≤ k → 3 ≤ n →\n    ∀ (a b : ℂ) (y : Fin k → ℂ),\n      a ≠ 0 → a ≠ 1 → a ≠ -1 → b ≠ 0 → (∀ alpha : Fin k, y alpha ≠ 0) →\n        (∃ f : ZetaEightMultiVirtualTwin k n →* Matrix.GeneralLinearGroup (Fin n) ℂ,\n          IsZetaEightRepresentation a b y f) ∧\n        ∀ f : ZetaEightMultiVirtualTwin k n →* Matrix.GeneralLinearGroup (Fin n) ℂ,\n          IsZetaEightRepresentation a b y f → Function.Injective f\n",
+    "state": "preparing",
+    "target_digest": "00fa0ee7bed61b759c5b663be2cf33cc9cc441d6e732592490b7efd9ac8ac361"
+  },
+  "target_id": "proposition"
+}
