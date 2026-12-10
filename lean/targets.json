@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-201026-B6DE-MultiVirtualTwinZetaEightFaithfulness",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every pair of integers $k\\ge 1$ and $n\\ge 3$, take $a\\in\\mathbb C\\setminus\\{0,1,-1\\}$ and $b,y_0,\\ldots,y_{k-1}\\in\\mathbb C^\\times$. Is the eighth complex homogeneous $2$-local representation $\\zeta_8\\colon M_kVT_n\\to\\mathrm{GL}_n(\\mathbb C)$ faithful for every such choice? The affirmative proposition says that for every allowed tuple the prescribed generator images extend to a group homomorphism and every homomorphism with these images is injective.",
+          "title": "Universal faithfulness of the eighth multi-virtual twin group representation",
+          "value": "The question asks whether the eighth family distinguishes all group elements throughout the parameter range left open by Theorem 4.2."
+        },
+        "zh": {
+          "statement": "对任意整数 $k\\ge 1$ 和 $n\\ge 3$，取 $a\\in\\mathbb C\\setminus\\{0,1,-1\\}$ 和 $b,y_0,\\ldots,y_{k-1}\\in\\mathbb C^\\times$。对每组这样的参数，多重虚拟孪生群的第八类复齐次 $2$-局部表示 $\\zeta_8\\colon M_kVT_n\\to\\mathrm{GL}_n(\\mathbb C)$ 是否都忠实？肯定命题断言，对每组允许的参数，指定的生成元像可延拓为群同态，且具有这些生成元像的每个群同态均为单射。",
+          "title": "多重虚拟孪生群第八类表示的普遍忠实性",
+          "value": "原论文定理 4.2 留下了一段参数范围。本题询问在该范围内，第八类表示是否总能区分群中任意两个不同元素。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Vaibhav Keshari",
+          "Taher I. Mayassi",
+          "Madeti Prabhakar",
+          "Mohamad N. Nasser"
+        ],
+        "locator": "§4, Question 4.3 (printed and PDF p. 17). “A natural question arises regarding the faithfulness of $\\zeta_8$: for $a\\ne 0,\\pm1$, is the representation $\\zeta_8$ faithful?”",
+        "path": "README.md",
+        "prior_credit": "Keshari, Mayassi, Prabhakar and Nasser posed Question 4.3 and established nonfaithfulness for $a\\in\\{-1,0,1\\}$ in Theorem 4.2(b). Trureturing gives a complete negative answer to the universal question by the three-color, three-strand counterexample at $a=2$, $b=1$ and $y_\\alpha=1$ for every color.",
+        "revision": "73df1c706bb57ce33ed178f89d7e580bd105cf21",
+        "sha256": "9efab8e468023f61d8bb902f0618c80174bff1504d458ff87fee34778744b3b1"
+      },
+      "state": "preparing",
+      "target_digest": "00fa0ee7bed61b759c5b663be2cf33cc9cc441d6e732592490b7efd9ac8ac361"
+    }
+  }
 }
