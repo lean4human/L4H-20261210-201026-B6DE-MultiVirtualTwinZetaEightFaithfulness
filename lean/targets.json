@@ -24,6 +24,30 @@
           "value": "原论文定理 4.2 留下了一段参数范围。本题询问在该范围内，第八类表示是否总能区分群中任意两个不同元素。"
         }
       },
+      "review": {
+        "boundary_cases": "一色时严格颜色次序的两族关系没有实例。三股时三个远距关系族没有实例。首末位置的单位块可为空，a 的三个特殊取值按原题排除。",
+        "correspondence": {
+          "conclusion": "每组允许参数均须有满足生成元像的群同态，且每个满足指定生成元像的群同态均须在整个源群上单射。",
+          "correspondence": "论文从一开始编号的位置对应 Lean 中从零开始的有限类型，颜色从零开始。自由群中以左项乘右项逆元表述等式，矩阵在项级保留原文条目。",
+          "definitions": "第 6 页的九族关系给出呈示群，第 15 页的两个二阶块和块对角嵌入给出指定表示的全部生成元像。",
+          "hypotheses": "量化覆盖颜色数至少一、股数至少三、排除三个复数的 a、非零的 b 和每个颜色的非零复数参数。",
+          "reviewer": "site-review-lOb9W235pC0JQ8ih9CA19rb9m_JUFHECCKCL9h32iJk",
+          "scope": "冻结命题是问题 4.3 的普遍肯定回答。原论文给出所问表示的存在，固定上游声明用三色三股反例否证该回答。",
+          "source_statement": "问题 4.3 在第 17 页询问排除 a 等于零或正负一后第八类表示的忠实性，其参数域和生成元像承接定理 4.1。"
+        },
+        "dependencies": "目标以 Mathlib 的自由群、呈示群、复数和一般线性群承载原文定义。后续否证单独引用固定的 Trureturing 声明。",
+        "domains": "源群由指定的有限生成元集合及关系呈示。值域使用复数上的 n 阶一般线性群，颜色参数为从有限颜色类型到复数的函数。",
+        "evidence": {
+          "audit_sha256": "14f4bbc1abb42a291be0dd658443f1f49130226c2509a02983848b3a20e0addc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5c115e14c4370d5a0f3e92ae83e5bbd186013ed07985ee04d10097b21ad0bcb6"
+        },
+        "nonvacuity": "定理 4.1(8) 给出每组允许参数的表示。目标显式要求同态存在，且三色三股时 a 取二、b 取一、各颜色参数取一满足全部参数假设。",
+        "preparer": "site-publication-73df1c706bb57ce33ed178f89d7e580bd105cf21",
+        "reviewer": "site-review-lOb9W235pC0JQ8ih9CA19rb9m_JUFHECCKCL9h32iJk",
+        "source_sha256": "9efab8e468023f61d8bb902f0618c80174bff1504d458ff87fee34778744b3b1",
+        "target_digest": "00fa0ee7bed61b759c5b663be2cf33cc9cc441d6e732592490b7efd9ac8ac361"
+      },
       "source": {
         "authors": [
           "Vaibhav Keshari",
@@ -37,7 +61,7 @@
         "revision": "73df1c706bb57ce33ed178f89d7e580bd105cf21",
         "sha256": "9efab8e468023f61d8bb902f0618c80174bff1504d458ff87fee34778744b3b1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "00fa0ee7bed61b759c5b663be2cf33cc9cc441d6e732592490b7efd9ac8ac361"
     }
   }
