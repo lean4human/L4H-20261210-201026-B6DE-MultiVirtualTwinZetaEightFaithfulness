@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "论文位置从一编号，Lean 有限位置从零编号。颜色照原文从零起，最后一个位置以及最后一个颜色均保留。",
+      "clause": "group-and-indices",
+      "conclusion": "该定义给出忠实性所指的整个源群。生成元和关系确定了同态必须遵守的全部群等式。",
+      "definitions": "左和类型分量表示实生成元，右分量表示虚生成元。PresentedGroup 对九族等式对应的左项乘右项逆元取群呈示。",
+      "dependencies": "Mathlib 的 FreeGroup 和 PresentedGroup 实现从生成元和关系构成群的两步过程，置入生成元用 PresentedGroup.of。",
+      "hypotheses": "所用参数域有至少一色、至少三股。第 3 节在至少两股定义群，与第 4 节表示的股数限制相容。",
+      "nonvacuity": "在最小允许范围一色三股时已有两个实生成元位置和两个带色生成元位置，群呈示仍有明确含义。",
+      "quantifiers": "全部实生成元以股位置编号，全部虚生成元以股位置及颜色有序对编号。两个有限类型的取值与论文逐一对应。",
+      "scope_and_credit": "源群及符号来自 Keshari 等四位作者论文第 3 节第 6 页，Trureturing 沿用该呈示处理问题 4.3。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "三股时位置只有两个，远距交换族没有实例，两族平方关系仍有实例。四股起可选间隔为二的位置。",
+      "clause": "involutions-and-distant-relations",
+      "conclusion": "实、虚生成元均有平方等于单位元的关系。三种远距关系分别令对应生成元按同一乘积顺序交换。",
+      "definitions": "五族等式依次为实平方、实实交换、虚平方、虚虚交换及虚实交换，左右乘积与论文式 (11) 到 (15) 对应。",
+      "dependencies": "关系依赖有限位置、有限颜色和 FreeGroup.of，进入呈示群前把每个有序等式的右项取逆并右乘。",
+      "hypotheses": "三条交换关系都要求位置差的绝对值至少二，Lean 用两个自然数方向的不等式析取表达这个距离条件。",
+      "nonvacuity": "平方关系在每个允许位置生效。四股时第一与第三位置可展示三族远距关系，虚虚关系也允许两个颜色取同色。",
+      "quantifiers": "实生成元平方对每个位置量化，虚生成元平方兼量化颜色。三族远距关系分别量化两个位置及所用的零个、一个或两个颜色。",
+      "scope_and_credit": "对应原论文第 3 节式 (11) 到 (15)。颜色是否相等由各关系已显示的索引规则决定。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "三股时源位置 i 只可取一。一色时两条异色关系没有实例，同色三项关系和虚实混合关系依然生效。",
+      "clause": "adjacent-relations",
+      "conclusion": "同色三项关系与两种混色三项关系的左右顺序均保留，末一族把局部虚生成元乘积右边的实生成元 s_i 移到乘积左边，并把位置改为 i+1。",
+      "definitions": "Lean 用 j 等于 i 的后继选取相邻位置。式 (17) 与式 (18) 中两种颜色出现的位置与次序逐项对应。",
+      "dependencies": "各关系依赖位置和颜色的有限类型及自由群的有序乘法，等式入群呈示时统一编码为相应关系元。",
+      "hypotheses": "后继位置仍须在 Fin (n−1) 中，异色关系额外检查 alpha.val 小于 beta.val，两个单色关系遍历全部颜色。",
+      "nonvacuity": "三股三色时存在合法的相邻位置与多个严格有序颜色对。四族关系在固定反例所用的源群中均有实例。",
+      "quantifiers": "四族关系遍历有效相邻位置，同色两族各遍历每种颜色，异色两族各遍历满足严格次序的颜色对。",
+      "scope_and_credit": "四族均来自原论文第 3 节式 (16) 到 (19)，并作为同一个多重虚拟孪生群呈示的组成部分。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "第一位置的前置单位块为空，末位置的后置单位块为空。Lean 的条件分支按坐标判断，覆盖两个边界。",
+      "clause": "generator-matrices",
+      "conclusion": "同态落在复一般线性群中。取每个生成元像的底层矩阵，要求它等于由相应局部块与外侧单位条目组成的矩阵。",
+      "definitions": "实块条目依次为负 a、将 a 的平方减一再除以 b 所得的相反数、b 和 a。虚块条目依次为零、颜色参数的倒数、颜色参数和零。",
+      "dependencies": "Mathlib 复矩阵表达来源中的字面条目。Matrix.GeneralLinearGroup 提供可逆矩阵，取底层矩阵后逐生成元比较。",
+      "hypotheses": "局部块占原文第 i、i+1 个坐标。b 与全部颜色参数非零的约束来自定理 4.1(8) 并写入目标参数域。",
+      "nonvacuity": "例如三股时两个允许的位置分别给出二阶块在前三个坐标中向左或向右放置，因而局部嵌入有实际实例。",
+      "quantifiers": "分别对每个位置的实生成元，以及每组位置与颜色的虚生成元，规定其像的所有矩阵条目。",
+      "scope_and_credit": "规定矩阵来自原论文定理 4.1(8) 第 15 页，忠实性针对这个第八类表示的所有允许参数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "三股和一色的下界取等允许，颜色参数可重复。对 a 的零、正一、负一三个取值均明确排除。",
+      "clause": "parameter-domain",
+      "conclusion": "每组满足这些限制的参数都必须满足同态存在与单射性合取，表达了论文问题的全称肯定读法。",
+      "definitions": "复参数 a 的允许域是复数去掉零、正一、负一，复参数 b 及颜色函数各值均在非零复数中。",
+      "dependencies": "股数与颜色数沿用定理 4.1 的范围，复参数沿用第八族矩阵的限制并加上问题 4.3 的三个排除值。",
+      "hypotheses": "k 至少为一，n 至少为三，三条 a 排除式与 b 及逐颜色的非零条件在目标中各自出现。",
+      "nonvacuity": "三色三股、a 等于二、b 等于一且每个颜色参数等于一满足全部假设，允许参数域确有具体实例。",
+      "quantifiers": "k、n、a、b 和每个颜色的参数都在全称命题内。颜色参数用 Fin k 到复数的函数表示。",
+      "scope_and_credit": "问题 4.3 继续追问定理 4.2(b) 留下的参数范围，原始提问的归属为论文署名的四位作者。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "最低股数及最少颜色数均在量化中。三色三股是其中一组合法的股数和颜色数，足以给出全称反例。",
+      "clause": "existence-and-faithfulness",
+      "conclusion": "肯定方向要求存在规定的同态并要求所有规定同态单射。固定 result 对同一个全称合取命题取否定。",
+      "definitions": "谓词按每个呈示生成元比对底层复矩阵。群同态值域为复一般线性群，忠实性表示对源群元素单射。",
+      "dependencies": "正向声明依赖冻结的呈示群和生成元矩阵。引用解答以固定提交的 claim 定义对应及 result 引出其否定。",
+      "hypotheses": "存在性与单射性共用同一组允许参数、同一个源群、同一个复一般线性群以及同一个规定生成元像谓词。",
+      "nonvacuity": "存在性合取把定理 4.1(8) 的表示存在显式写入目标。生成元像决定同态，反例上的单射性矛盾针对该指定表示。",
+      "quantifiers": "对每组允许参数，目标先存在量化一个规定同态，同时全称量化每个有相同生成元像的群同态。",
+      "scope_and_credit": "第 17 页的问题 4.3 归四位论文作者。固定 Trureturing 声明否证普遍肯定答案，按后续解答署名。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5c115e14c4370d5a0f3e92ae83e5bbd186013ed07985ee04d10097b21ad0bcb6",
+  "repository": "lean4human/L4H-20261210-201026-B6DE-MultiVirtualTwinZetaEightFaithfulness",
+  "reviewer_operation": "site-review-lOb9W235pC0JQ8ih9CA19rb9m_JUFHECCKCL9h32iJk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "以 arXiv:2605.13090v1 第 17 页问题 4.3 为原始提问，回查第 6 页九族群关系、第 14 页定理 4.1 的全域量化、第 15 页第八类矩阵及第 17 页定理 4.2(b) 已处理的例外值。六项逐条核读覆盖群定义、指标与关系、块矩阵、参数范围、指定同态的存在性及其忠实性。原作者和后续 Trureturing 否证沿各自的固定出处署名。",
+  "source_digest": "9efab8e468023f61d8bb902f0618c80174bff1504d458ff87fee34778744b3b1",
+  "target_id": "proposition"
+}
